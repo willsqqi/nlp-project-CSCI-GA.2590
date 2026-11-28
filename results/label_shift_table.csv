@@ -1,0 +1,9 @@
+setup,method,pred_entailment_pct,pred_neutral_pct,pred_contradiction_pct,raw_drop,adjusted_drop,pct_of_drop_from_label_preference
+gold labels,,35.4,31.8,32.7,,,
+reference,bf16,33.7,32.2,34.2,,,
+merged,rtn,22.4,57.8,19.8,14.12,3.29,77
+separate,rtn,19.5,61.1,19.5,16.61,3.23,81
+retrained,rtn,32.9,33.1,34.0,1.48,1.21,18
+merged,gptq,30.8,44.0,25.2,5.88,2.51,57
+separate,gptq,34.0,37.2,28.8,3.19,1.94,39
+retrained,gptq,33.6,32.3,34.2,0.82,0.60,26

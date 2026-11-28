@@ -1,0 +1,9 @@
+setup,method,raw_acc,raw_sd,adjusted_acc,adjusted_sd
+base model (no fine-tuning),bf16,33.27,,52.77,
+reference,bf16,83.45,0.45,83.73,0.23
+merged,rtn,69.33,6.09,80.44,0.72
+separate,rtn,66.84,6.64,80.49,0.61
+retrained,rtn,81.97,0.57,82.52,0.38
+merged,gptq,77.57,2.41,81.22,1.00
+separate,gptq,80.26,2.15,81.79,0.58
+retrained,gptq,82.64,0.35,83.12,0.31

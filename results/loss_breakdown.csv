@@ -1,0 +1,9 @@
+method,comparison,mean_points,sd_points,adapters_positive
+rtn,rounding the base weights (reference - separate),3.23,0.53,5
+rtn,merging the adapter first (separate - merged),0.06,0.26,3
+rtn,retraining on the 4-bit base (retrained - separate),2.02,0.74,5
+rtn,loss left after retraining (reference - retrained),1.21,0.35,5
+gptq,rounding the base weights (reference - separate),1.94,0.39,5
+gptq,merging the adapter first (separate - merged),0.57,1.04,3
+gptq,retraining on the 4-bit base (retrained - separate),1.34,0.33,5
+gptq,loss left after retraining (reference - retrained),0.60,0.26,5

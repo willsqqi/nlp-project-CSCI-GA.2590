@@ -1,0 +1,9 @@
+granularity,rotation,raw_acc,raw_change,adjusted_acc,adjusted_change
+g128,none,69.33,+0.00,80.44,+0.00
+g128,0,73.28,+3.95,80.64,+0.20
+g128,1,78.80,+9.47,81.27,+0.84
+g128,2,78.21,+8.88,81.03,+0.60
+per_channel,none,67.15,+0.00,71.43,+0.00
+per_channel,0,52.01,-15.13,73.54,+2.10
+per_channel,1,67.04,-0.11,76.40,+4.97
+per_channel,2,59.67,-7.48,73.79,+2.36
