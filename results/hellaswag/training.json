@@ -1,0 +1,52 @@
+{
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "hellaswag_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+  "hellaswag_split_hashes": {
+    "train": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615",
+    "dev": "1f6773b438ff14e392c33e6b8bf7e68b39ababe6c79c3534747f6e01c6e27697",
+    "eval": "1f40704bfa5ea0d5560630802e5f6f19fb3681a0aecd66c619863bc4939ca15c"
+  },
+  "training": [
+    {
+      "seed": 42,
+      "examples": 10000,
+      "updates": 1250,
+      "training_seconds": 842.7208018480001,
+      "adapter_sha256": "a7b38f047804f4918a341058f9eb892033bba4cff22d09ce9c6f7dd851b3109e",
+      "train_hash": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615"
+    },
+    {
+      "seed": 43,
+      "examples": 10000,
+      "updates": 1250,
+      "training_seconds": 841.399010997,
+      "adapter_sha256": "3a01fcc4b19dd4a9ea4b982797550b65ab5b2ac7776792cc9cc17216da930cb5",
+      "train_hash": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615"
+    },
+    {
+      "seed": 44,
+      "examples": 10000,
+      "updates": 1250,
+      "training_seconds": 836.7772027880001,
+      "adapter_sha256": "28b68550bb1ca2a7b372f64e2d74f369f5debd535348294a0285cbf9222e6228",
+      "train_hash": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615"
+    },
+    {
+      "seed": 45,
+      "examples": 10000,
+      "updates": 1250,
+      "training_seconds": 839.4049872369997,
+      "adapter_sha256": "c44b3dadfaecf8977499dcbea94d59dd9064c4e5a997f2a5b526d31bb367c645",
+      "train_hash": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615"
+    },
+    {
+      "seed": 46,
+      "examples": 10000,
+      "updates": 1250,
+      "training_seconds": 839.2276823129996,
+      "adapter_sha256": "8f3789c3b27dc6e8a905ab7938d4322e5ebbbf709c0e3c11ea03e9f78e4d3815",
+      "train_hash": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615"
+    }
+  ]
+}

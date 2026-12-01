@@ -1,0 +1,654 @@
+{
+  "dataset": "allenai/c4",
+  "dataset_revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+  "shard": "en/c4-train.00000-of-01024.json.gz",
+  "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "seed": 0,
+  "sequence_count": 128,
+  "sequence_length": 2048,
+  "add_special_tokens": false,
+  "source_shard_rows": 356317,
+  "samples": [
+    {
+      "document_row": 220500,
+      "token_start": 82,
+      "document_tokens": 3299
+    },
+    {
+      "document_row": 212302,
+      "token_start": 621,
+      "document_tokens": 3208
+    },
+    {
+      "document_row": 106536,
+      "token_start": 818,
+      "document_tokens": 2966
+    },
+    {
+      "document_row": 286906,
+      "token_start": 601,
+      "document_tokens": 2812
+    },
+    {
+      "document_row": 174344,
+      "token_start": 436,
+      "document_tokens": 2666
+    },
+    {
+      "document_row": 285336,
+      "token_start": 871,
+      "document_tokens": 3548
+    },
+    {
+      "document_row": 183654,
+      "token_start": 111,
+      "document_tokens": 2211
+    },
+    {
+      "document_row": 325623,
+      "token_start": 67,
+      "document_tokens": 2400
+    },
+    {
+      "document_row": 219271,
+      "token_start": 1356,
+      "document_tokens": 3489
+    },
+    {
+      "document_row": 255467,
+      "token_start": 1149,
+      "document_tokens": 3493
+    },
+    {
+      "document_row": 104079,
+      "token_start": 1238,
+      "document_tokens": 4330
+    },
+    {
+      "document_row": 207983,
+      "token_start": 2570,
+      "document_tokens": 4688
+    },
+    {
+      "document_row": 325340,
+      "token_start": 292,
+      "document_tokens": 8151
+    },
+    {
+      "document_row": 250643,
+      "token_start": 245,
+      "document_tokens": 2615
+    },
+    {
+      "document_row": 275678,
+      "token_start": 462,
+      "document_tokens": 2643
+    },
+    {
+      "document_row": 168728,
+      "token_start": 36,
+      "document_tokens": 2738
+    },
+    {
+      "document_row": 263417,
+      "token_start": 68,
+      "document_tokens": 3913
+    },
+    {
+      "document_row": 85875,
+      "token_start": 2625,
+      "document_tokens": 5596
+    },
+    {
+      "document_row": 10605,
+      "token_start": 4,
+      "document_tokens": 2134
+    },
+    {
+      "document_row": 65181,
+      "token_start": 174,
+      "document_tokens": 2269
+    },
+    {
+      "document_row": 81871,
+      "token_start": 62,
+      "document_tokens": 3131
+    },
+    {
+      "document_row": 260927,
+      "token_start": 778,
+      "document_tokens": 2935
+    },
+    {
+      "document_row": 53494,
+      "token_start": 1528,
+      "document_tokens": 4079
+    },
+    {
+      "document_row": 36939,
+      "token_start": 50,
+      "document_tokens": 2109
+    },
+    {
+      "document_row": 274234,
+      "token_start": 3445,
+      "document_tokens": 11845
+    },
+    {
+      "document_row": 258327,
+      "token_start": 246,
+      "document_tokens": 4521
+    },
+    {
+      "document_row": 350752,
+      "token_start": 809,
+      "document_tokens": 3949
+    },
+    {
+      "document_row": 77332,
+      "token_start": 1073,
+      "document_tokens": 3840
+    },
+    {
+      "document_row": 321129,
+      "token_start": 709,
+      "document_tokens": 8771
+    },
+    {
+      "document_row": 114328,
+      "token_start": 291,
+      "document_tokens": 3034
+    },
+    {
+      "document_row": 289995,
+      "token_start": 1033,
+      "document_tokens": 3207
+    },
+    {
+      "document_row": 342236,
+      "token_start": 333,
+      "document_tokens": 3201
+    },
+    {
+      "document_row": 180445,
+      "token_start": 687,
+      "document_tokens": 2959
+    },
+    {
+      "document_row": 124455,
+      "token_start": 90,
+      "document_tokens": 2355
+    },
+    {
+      "document_row": 20997,
+      "token_start": 2068,
+      "document_tokens": 6982
+    },
+    {
+      "document_row": 178389,
+      "token_start": 771,
+      "document_tokens": 3494
+    },
+    {
+      "document_row": 295323,
+      "token_start": 1573,
+      "document_tokens": 5534
+    },
+    {
+      "document_row": 47515,
+      "token_start": 2515,
+      "document_tokens": 9986
+    },
+    {
+      "document_row": 85412,
+      "token_start": 32,
+      "document_tokens": 2201
+    },
+    {
+      "document_row": 272424,
+      "token_start": 178,
+      "document_tokens": 5563
+    },
+    {
+      "document_row": 139242,
+      "token_start": 412,
+      "document_tokens": 3994
+    },
+    {
+      "document_row": 92781,
+      "token_start": 656,
+      "document_tokens": 2880
+    },
+    {
+      "document_row": 343517,
+      "token_start": 276,
+      "document_tokens": 3342
+    },
+    {
+      "document_row": 204218,
+      "token_start": 26,
+      "document_tokens": 2444
+    },
+    {
+      "document_row": 187983,
+      "token_start": 100,
+      "document_tokens": 2819
+    },
+    {
+      "document_row": 77434,
+      "token_start": 2509,
+      "document_tokens": 11318
+    },
+    {
+      "document_row": 267519,
+      "token_start": 887,
+      "document_tokens": 5529
+    },
+    {
+      "document_row": 144638,
+      "token_start": 453,
+      "document_tokens": 2545
+    },
+    {
+      "document_row": 329569,
+      "token_start": 732,
+      "document_tokens": 3633
+    },
+    {
+      "document_row": 187151,
+      "token_start": 678,
+      "document_tokens": 4753
+    },
+    {
+      "document_row": 2578,
+      "token_start": 597,
+      "document_tokens": 3001
+    },
+    {
+      "document_row": 339400,
+      "token_start": 209,
+      "document_tokens": 2694
+    },
+    {
+      "document_row": 5497,
+      "token_start": 945,
+      "document_tokens": 9593
+    },
+    {
+      "document_row": 266334,
+      "token_start": 688,
+      "document_tokens": 5087
+    },
+    {
+      "document_row": 175389,
+      "token_start": 7,
+      "document_tokens": 2064
+    },
+    {
+      "document_row": 71727,
+      "token_start": 2402,
+      "document_tokens": 5071
+    },
+    {
+      "document_row": 159784,
+      "token_start": 146,
+      "document_tokens": 2273
+    },
+    {
+      "document_row": 121440,
+      "token_start": 2358,
+      "document_tokens": 7835
+    },
+    {
+      "document_row": 335936,
+      "token_start": 137,
+      "document_tokens": 2756
+    },
+    {
+      "document_row": 167529,
+      "token_start": 206,
+      "document_tokens": 2839
+    },
+    {
+      "document_row": 220815,
+      "token_start": 2080,
+      "document_tokens": 4351
+    },
+    {
+      "document_row": 178161,
+      "token_start": 263,
+      "document_tokens": 3841
+    },
+    {
+      "document_row": 195369,
+      "token_start": 1141,
+      "document_tokens": 3787
+    },
+    {
+      "document_row": 283427,
+      "token_start": 215,
+      "document_tokens": 2738
+    },
+    {
+      "document_row": 321841,
+      "token_start": 14,
+      "document_tokens": 2447
+    },
+    {
+      "document_row": 309451,
+      "token_start": 2161,
+      "document_tokens": 6719
+    },
+    {
+      "document_row": 138499,
+      "token_start": 3148,
+      "document_tokens": 6796
+    },
+    {
+      "document_row": 31250,
+      "token_start": 43,
+      "document_tokens": 2128
+    },
+    {
+      "document_row": 82817,
+      "token_start": 2205,
+      "document_tokens": 8110
+    },
+    {
+      "document_row": 73409,
+      "token_start": 33,
+      "document_tokens": 2133
+    },
+    {
+      "document_row": 140798,
+      "token_start": 103,
+      "document_tokens": 2268
+    },
+    {
+      "document_row": 76177,
+      "token_start": 381,
+      "document_tokens": 3240
+    },
+    {
+      "document_row": 11028,
+      "token_start": 1478,
+      "document_tokens": 4054
+    },
+    {
+      "document_row": 207772,
+      "token_start": 264,
+      "document_tokens": 2768
+    },
+    {
+      "document_row": 346818,
+      "token_start": 137,
+      "document_tokens": 2747
+    },
+    {
+      "document_row": 206070,
+      "token_start": 3371,
+      "document_tokens": 5424
+    },
+    {
+      "document_row": 60471,
+      "token_start": 0,
+      "document_tokens": 2058
+    },
+    {
+      "document_row": 201883,
+      "token_start": 3943,
+      "document_tokens": 7120
+    },
+    {
+      "document_row": 228175,
+      "token_start": 249,
+      "document_tokens": 2674
+    },
+    {
+      "document_row": 20839,
+      "token_start": 749,
+      "document_tokens": 3779
+    },
+    {
+      "document_row": 90914,
+      "token_start": 39,
+      "document_tokens": 2091
+    },
+    {
+      "document_row": 165320,
+      "token_start": 1,
+      "document_tokens": 2084
+    },
+    {
+      "document_row": 308330,
+      "token_start": 400,
+      "document_tokens": 2817
+    },
+    {
+      "document_row": 302767,
+      "token_start": 2766,
+      "document_tokens": 5384
+    },
+    {
+      "document_row": 98956,
+      "token_start": 102,
+      "document_tokens": 2759
+    },
+    {
+      "document_row": 282405,
+      "token_start": 75,
+      "document_tokens": 2165
+    },
+    {
+      "document_row": 205765,
+      "token_start": 33,
+      "document_tokens": 2324
+    },
+    {
+      "document_row": 265666,
+      "token_start": 1379,
+      "document_tokens": 3458
+    },
+    {
+      "document_row": 181075,
+      "token_start": 787,
+      "document_tokens": 3021
+    },
+    {
+      "document_row": 46324,
+      "token_start": 1884,
+      "document_tokens": 7814
+    },
+    {
+      "document_row": 125866,
+      "token_start": 292,
+      "document_tokens": 13065
+    },
+    {
+      "document_row": 150887,
+      "token_start": 19,
+      "document_tokens": 2121
+    },
+    {
+      "document_row": 325380,
+      "token_start": 363,
+      "document_tokens": 3408
+    },
+    {
+      "document_row": 3944,
+      "token_start": 1092,
+      "document_tokens": 4668
+    },
+    {
+      "document_row": 56086,
+      "token_start": 214,
+      "document_tokens": 2273
+    },
+    {
+      "document_row": 201794,
+      "token_start": 131,
+      "document_tokens": 2370
+    },
+    {
+      "document_row": 319121,
+      "token_start": 1018,
+      "document_tokens": 3799
+    },
+    {
+      "document_row": 131052,
+      "token_start": 732,
+      "document_tokens": 3960
+    },
+    {
+      "document_row": 89348,
+      "token_start": 1234,
+      "document_tokens": 5736
+    },
+    {
+      "document_row": 75732,
+      "token_start": 3,
+      "document_tokens": 3390
+    },
+    {
+      "document_row": 233082,
+      "token_start": 2712,
+      "document_tokens": 11739
+    },
+    {
+      "document_row": 329716,
+      "token_start": 1915,
+      "document_tokens": 4449
+    },
+    {
+      "document_row": 12175,
+      "token_start": 23,
+      "document_tokens": 2096
+    },
+    {
+      "document_row": 272111,
+      "token_start": 6634,
+      "document_tokens": 10463
+    },
+    {
+      "document_row": 162719,
+      "token_start": 134,
+      "document_tokens": 3838
+    },
+    {
+      "document_row": 35553,
+      "token_start": 61,
+      "document_tokens": 2632
+    },
+    {
+      "document_row": 306975,
+      "token_start": 285,
+      "document_tokens": 3897
+    },
+    {
+      "document_row": 53409,
+      "token_start": 70,
+      "document_tokens": 2490
+    },
+    {
+      "document_row": 195303,
+      "token_start": 5979,
+      "document_tokens": 8056
+    },
+    {
+      "document_row": 42334,
+      "token_start": 641,
+      "document_tokens": 2755
+    },
+    {
+      "document_row": 169946,
+      "token_start": 287,
+      "document_tokens": 2337
+    },
+    {
+      "document_row": 135163,
+      "token_start": 429,
+      "document_tokens": 3351
+    },
+    {
+      "document_row": 206611,
+      "token_start": 0,
+      "document_tokens": 2062
+    },
+    {
+      "document_row": 355637,
+      "token_start": 273,
+      "document_tokens": 2841
+    },
+    {
+      "document_row": 22351,
+      "token_start": 264,
+      "document_tokens": 2840
+    },
+    {
+      "document_row": 61358,
+      "token_start": 68,
+      "document_tokens": 4460
+    },
+    {
+      "document_row": 224848,
+      "token_start": 3123,
+      "document_tokens": 7788
+    },
+    {
+      "document_row": 112551,
+      "token_start": 517,
+      "document_tokens": 3720
+    },
+    {
+      "document_row": 11302,
+      "token_start": 848,
+      "document_tokens": 3150
+    },
+    {
+      "document_row": 249064,
+      "token_start": 6,
+      "document_tokens": 2059
+    },
+    {
+      "document_row": 89000,
+      "token_start": 54,
+      "document_tokens": 2105
+    },
+    {
+      "document_row": 328556,
+      "token_start": 2860,
+      "document_tokens": 13871
+    },
+    {
+      "document_row": 261881,
+      "token_start": 231,
+      "document_tokens": 2724
+    },
+    {
+      "document_row": 91223,
+      "token_start": 898,
+      "document_tokens": 6449
+    },
+    {
+      "document_row": 28815,
+      "token_start": 1315,
+      "document_tokens": 4239
+    },
+    {
+      "document_row": 172853,
+      "token_start": 272,
+      "document_tokens": 2652
+    },
+    {
+      "document_row": 188272,
+      "token_start": 374,
+      "document_tokens": 2677
+    },
+    {
+      "document_row": 68289,
+      "token_start": 728,
+      "document_tokens": 4434
+    }
+  ],
+  "tokens_sha256": "9a19999b8ae46425deee1b72059cc151c6526ee3b5cd54c6605c5d59eaa269c7"
+}
