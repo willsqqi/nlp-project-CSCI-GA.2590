@@ -1,0 +1,82 @@
+# HellaSwag and MNLI · Presentation handoff
+
+Verified 106 of 106 HellaSwag conditions on the entire 10,042-question validation split. Fitted adapter seeds (5 of 5) are 42, 43, 44, 45, 46. Fully evaluated seeds in the prespecified order (5 of 5) are 42, 43, 44, 45, 46.
+
+Each HellaSwag seed fits a rank-8 LoRA adapter on Qwen3-0.6B-Base’s query and value projections. It sees the same 10,000 training questions for one epoch. All 18 comparisons for that seed reuse its saved adapter. The MNLI comparisons reuse the five original adapters trained on MNLI.
+
+[Condition coverage](coverage.csv) · [Overall and subgroup accuracy](accuracy.csv)
+
+## Accuracy on HellaSwag
+
+| Model setting | Untuned base | Merged adapter | Tuned change from BF16 | Fine-tuning gain |
+|---|---:|---:|---:|---:|
+| BF16 | 53.81% | 76.02% | +0.00 pp | +22.20 pp |
+| Group 128, unrotated | 48.83% | 69.07% | -6.94 pp | +20.24 pp |
+| Group 128, mean rotated | 49.61% | 69.32% | -6.70 pp | +19.71 pp |
+| Per channel, unrotated | 46.13% | 63.10% | -12.91 pp | +16.98 pp |
+| Per channel, mean rotated | 44.95% | 60.54% | -15.47 pp | +15.59 pp |
+| GPTQ, group 128 | 50.68% | 72.33% | -3.68 pp | +21.65 pp |
+
+The tuned column averages the completed seeds. Each rotated entry also averages six common fixed draws. Group 128 assigns a scale to each 128-weight group within an output row. Per-channel rounding assigns one scale to the entire row. Both use the same 128-wide rotation. The primary accuracy divides each candidate ending’s summed log likelihood by its character count.
+
+## Rotation, merging and uncertainty
+
+- **Group 128.** Rotation changed tuned accuracy by +0.24 pp (source-group 95% CI -0.15 to +0.65) and untuned accuracy by +0.78 pp. The mean change in the tuned model’s advantage over the equally quantized base was -0.53 pp (source-group 95% CI -1.13 to +0.13). Unrotated separate minus merged accuracy was -1.23 pp (source-group 95% CI -1.49 to -0.95).
+  The six draw-level effects ranged from -0.72 to +0.79 points (SD 0.55). The between-adapter SD after averaging draws was 0.61 points.
+- **Per channel.** Rotation changed tuned accuracy by -2.56 pp (source-group 95% CI -3.11 to -2.11) and untuned accuracy by -1.17 pp. The mean change in the tuned model’s advantage over the equally quantized base was -1.39 pp (source-group 95% CI -2.13 to -0.68). Unrotated separate minus merged accuracy was -1.76 pp (source-group 95% CI -2.15 to -1.37).
+  The six draw-level effects ranged from -3.91 to -0.19 points (SD 1.42). The between-adapter SD after averaging draws was 0.69 points.
+
+The paired intervals resample 8,407 HellaSwag sources and condition on the evaluated seeds and six fixed draws. An effect qualifies as practically equivalent to zero at ±1 percentage point only if its entire interval lies within that band.
+
+[Seed and draw effects](seed_draw_effects.csv) · [All paired contrasts](paired_contrasts.csv) · [Flip counts](flips.csv) · [Seed-42 decision margins](decision_margins.png) · [Seed-42 answer flips](answer_flips.png)
+
+A decision margin is the gold ending’s length-normalized score minus the highest score among the three alternatives. The lower-right quadrant counts questions the BF16 model answered correctly and the four-bit model missed, apart from exact ties. The upper-left quadrant shows the reverse. Every panel uses the same axes and count scale.
+
+## Answer length and activity categories
+
+| Tuned model | Ordinary accuracy | Length-normalized accuracy | Raw / normalized mean winning length | In-domain accuracy | Held-out category accuracy |
+|---|---:|---:|---:|---:|---:|
+| BF16 | 60.75% | 76.02% | 115.3 / 137.4 chars | 76.40% | 75.63% |
+| Group 128, unrotated | 52.83% | 69.07% | 111.5 / 137.5 chars | 69.79% | 68.36% |
+| Per channel, unrotated | 47.54% | 63.10% | 109.7 / 138.1 chars | 64.45% | 61.77% |
+| GPTQ, group 128 | 56.70% | 72.33% | 113.4 / 137.2 chars | 72.58% | 72.08% |
+
+The two likelihood rules can choose different endings for the same question. Winning-answer length describes that change in preference. The final two columns use the primary length-normalized score on 5,001 in-domain and 5,041 held-out-category questions. Both groups use the same supervised adapter.
+
+## Development check
+
+On 1,001 development questions, seed 42 improved BF16 length-normalized accuracy over the base by +25.27 points (paired source-group 95% CI +21.83 to +28.83). Applying the saved adapter separately and merging it into BF16 gave the same answer on 997 questions. The separate path used float32 LoRA factors.
+
+## Verification
+
+All 21,043 training, development and validation items matched the pinned harness preprocessing. Batch size 4 matched all 300 reference decisions. Removing the rounding step reconstructed the original weights exactly and preserved all 300 decisions. The direct full-logit probe found a maximum absolute likelihood-sum difference of 0.
+
+MNLI’s original V2 per-channel arm used 1,024-wide blocks. The new comparison uses 128-wide blocks at both scales and the same six draws as HellaSwag. The separate-adapter control also differs across studies. HellaSwag keeps its saved FP32 adapter factors, while the original MNLI control casts its factors to BF16. The cross-task rotation comparison uses merged models. MNLI’s label-offset correction uses development labels. HellaSwag’s character normalization uses candidate length.
+
+[Original MNLI V2 results](../../README.md)
+
+## Six-draw comparison across tasks
+
+| Scale | MNLI matched, raw | MNLI matched, offset-adjusted | HellaSwag, length-normalized |
+|---|---:|---:|---:|
+| Group 128 | +7.58 pp | +0.56 pp | +0.24 pp |
+| Per channel | -3.53 pp | +3.66 pp | -2.56 pp |
+
+Each entry compares the rotated merged model with its unrotated counterpart on the same questions. All 36 reused MNLI settings reproduced the original per-seed table’s raw accuracy, adjusted accuracy, and fitted offsets. The datasets, learned adapters, and answer-scoring rules vary together. The comparison therefore tests whether the pattern recurs across these two tasks. Both use one Qwen3-0.6B-Base checkpoint and simulated four-bit weight rounding.
+
+[Cross-task rotation figure](cross_task_rotation.png) · [Matched-transform MNLI results](mnli_aligned.csv) · [MNLI rotation effects](mnli_rotation_effects.csv)
+
+On the original full development batches, the 12 fresh MNLI reference runs reproduced 24,000 of 24,000 archived decisions and 24,000 complete three-logit vectors exactly. The largest absolute logit difference was 0. [Reference replay by model](mnli_reference_replay.csv)
+
+## Revisiting the original MNLI per-channel result
+
+| Rotation draw | Original transform, raw | Matched transform, raw | Original, offset-adjusted | Matched, offset-adjusted |
+|---|---:|---:|---:|---:|
+| 0 | -15.13 pp | -1.62 pp | +2.10 pp | +3.24 pp |
+| 1 | -0.11 pp | -0.04 pp | +4.97 pp | +4.39 pp |
+| 2 | -7.48 pp | -8.59 pp | +2.36 pp | +2.96 pp |
+| Mean | -7.57 pp | -3.41 pp | +3.15 pp | +3.53 pp |
+
+Each column measures the accuracy change from the same unrotated per-channel model. This comparison uses the original three draw IDs and the same five fitted adapters on matched MNLI. Block width and sign sharing changed together, so the table estimates their combined effect. A common draw ID indexes a signed transform under each convention.
+
+[Per-seed transform comparison](mnli_per_channel_transforms.csv)

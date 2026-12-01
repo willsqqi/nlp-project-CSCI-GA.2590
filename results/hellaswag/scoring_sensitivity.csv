@@ -1,0 +1,40 @@
+rule,contrast,scale,point_pp,source_lo95_pp,source_hi95_pp
+character,tuned minus base,bf16,22.202748,21.220029,23.154626
+character,tuned minus base,g128,20.238996,19.262386,21.148085
+character,tuned minus tuned BF16,g128,-6.942840,-7.397303,-6.512987
+character,separate minus merged,g128,-1.228839,-1.494858,-0.950250
+character,"rotation, tuned",g128,0.244971,-0.153146,0.652054
+character,"rotation, tuned minus base gain",g128,-0.533426,-1.130346,0.130678
+character,tuned minus base,row,16.978690,15.991652,17.919702
+character,tuned minus tuned BF16,row,-12.911771,-13.508922,-12.306400
+character,separate minus merged,row,-1.764589,-2.150884,-1.374331
+character,"rotation, tuned",row,-2.560247,-3.107023,-2.110159
+character,"rotation, tuned minus base gain",row,-1.386842,-2.131918,-0.680788
+character,tuned minus base,gptq,21.655049,20.687252,22.630579
+character,tuned minus tuned BF16,gptq,-3.684525,-4.012717,-3.335315
+token,tuned minus base,bf16,26.851225,25.853109,27.859845
+token,tuned minus base,g128,24.756025,23.762643,25.787018
+token,tuned minus tuned BF16,g128,-6.616212,-7.064549,-6.172396
+token,separate minus merged,g128,-0.742880,-1.034949,-0.461596
+token,"rotation, tuned",g128,0.752506,0.367733,1.148788
+token,"rotation, tuned minus base gain",g128,-0.225055,-0.843735,0.403818
+token,tuned minus base,row,20.591516,19.597405,21.577227
+token,tuned minus tuned BF16,row,-13.847839,-14.459154,-13.240091
+token,separate minus merged,row,-0.149373,-0.558741,0.264417
+token,"rotation, tuned",row,-0.662551,-1.201411,-0.141457
+token,"rotation, tuned minus base gain",row,-0.252606,-0.998566,0.513619
+token,tuned minus base,gptq,25.823541,24.802048,26.826589
+token,tuned minus tuned BF16,gptq,-3.447520,-3.774797,-3.110820
+sum,tuned minus base,bf16,19.816770,18.943418,20.704482
+sum,tuned minus base,g128,15.162318,14.396500,15.920053
+sum,tuned minus tuned BF16,g128,-7.920733,-8.354577,-7.458942
+sum,separate minus merged,g128,-2.381996,-2.651635,-2.123421
+sum,"rotation, tuned",g128,-0.234017,-0.587343,0.094460
+sum,"rotation, tuned minus base gain",g128,-0.902875,-1.379723,-0.423834
+sum,tuned minus base,row,11.778530,11.019504,12.536202
+sum,tuned minus tuned BF16,row,-13.216491,-13.765023,-12.647061
+sum,separate minus merged,row,-2.726548,-3.067367,-2.400782
+sum,"rotation, tuned",row,-2.779991,-3.247300,-2.334766
+sum,"rotation, tuned minus base gain",row,-2.592445,-3.180665,-2.001456
+sum,tuned minus base,gptq,17.590121,16.774190,18.407296
+sum,tuned minus tuned BF16,gptq,-4.058952,-4.390151,-3.745005

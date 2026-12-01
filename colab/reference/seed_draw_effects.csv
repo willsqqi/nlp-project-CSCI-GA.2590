@@ -1,0 +1,23 @@
+scale,level,seed_or_draw,tuned_effect_pp
+g128,rotation draw,0,-0.725
+g128,rotation draw,1,0.4919
+g128,rotation draw,2,0.7907
+g128,rotation draw,3,0.0757
+g128,rotation draw,4,0.1832
+g128,rotation draw,5,0.6533
+g128,adapter seed,42,-0.5045
+g128,adapter seed,43,0.1643
+g128,adapter seed,44,0.9543
+g128,adapter seed,45,0.7701
+g128,adapter seed,46,-0.1593
+row,rotation draw,0,-1.5694
+row,rotation draw,1,-2.7843
+row,rotation draw,2,-3.5531
+row,rotation draw,3,-3.3619
+row,rotation draw,4,-3.9056
+row,rotation draw,5,-0.1872
+row,adapter seed,42,-1.6414
+row,adapter seed,43,-3.5103
+row,adapter seed,44,-2.8829
+row,adapter seed,45,-2.37
+row,adapter seed,46,-2.3966

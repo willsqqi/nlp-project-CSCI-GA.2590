@@ -2,3 +2,4 @@ __pycache__/
 rerun/
 rebuilt/
 .venv/
+.DS_Store

@@ -20,6 +20,7 @@ from study_data import MODEL, OUT, REV, load_rows, prepare, save_json
 
 # Use the shared quantization functions in src/.
 sys.path.append(str(Path(__file__).resolve().parents[1]))
+from quant import install_fixed_width_rtn as install
 
 SEEDS = (42, 43, 44, 45, 46)
 DRAWS = (None, 0, 1, 2, 3, 4, 5)
@@ -174,25 +175,6 @@ def train(seed):
 
 def projections(model):
     return {k:m for k,m in model.named_modules() if isinstance(m,torch.nn.Linear) and k.split(".")[-1] in SUFFIXES}
-
-
-@torch.no_grad()
-def install(layers, originals, scale, draw, rounded=True):
-    # Reuse the two numerical building blocks from the original V2 quantizer.
-    from quant import _affine_rtn, _hadamard_blocks
-    rng=None if draw is None else torch.Generator(device="cpu").manual_seed(draw)
-    for name,layer in sorted(layers.items()):
-        device=layer.weight.device
-        w=originals[name].to(device=device,dtype=torch.float64)
-        width=w.shape[1]
-        if rng is not None:
-            signs=(2*torch.randint(2,(128,),generator=rng)-1).to(device,torch.float64)
-            w=_hadamard_blocks((w.reshape(-1,128)*signs).reshape_as(w),128)
-        if rounded:
-            w=_affine_rtn(w,4,128 if scale=="g128" else width)
-        if rng is not None:
-            w=(_hadamard_blocks(w,128).reshape(-1,128)*signs/128).reshape_as(w)
-        layer.weight.copy_(w.to(layer.weight.dtype))
 
 
 def check():

@@ -1,0 +1,180 @@
+{
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "hellaswag_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+  "hellaswag_split_hashes": {
+    "train": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615",
+    "dev": "1f6773b438ff14e392c33e6b8bf7e68b39ababe6c79c3534747f6e01c6e27697",
+    "eval": "1f40704bfa5ea0d5560630802e5f6f19fb3681a0aecd66c619863bc4939ca15c"
+  },
+  "training": [
+    {
+      "seed": 42,
+      "examples": 10000,
+      "updates": 1250,
+      "training_seconds": 842.7208018480001,
+      "adapter_sha256": "a7b38f047804f4918a341058f9eb892033bba4cff22d09ce9c6f7dd851b3109e",
+      "train_hash": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615"
+    },
+    {
+      "seed": 43,
+      "examples": 10000,
+      "updates": 1250,
+      "training_seconds": 841.399010997,
+      "adapter_sha256": "3a01fcc4b19dd4a9ea4b982797550b65ab5b2ac7776792cc9cc17216da930cb5",
+      "train_hash": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615"
+    },
+    {
+      "seed": 44,
+      "examples": 10000,
+      "updates": 1250,
+      "training_seconds": 836.7772027880001,
+      "adapter_sha256": "28b68550bb1ca2a7b372f64e2d74f369f5debd535348294a0285cbf9222e6228",
+      "train_hash": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615"
+    },
+    {
+      "seed": 45,
+      "examples": 10000,
+      "updates": 1250,
+      "training_seconds": 839.4049872369997,
+      "adapter_sha256": "c44b3dadfaecf8977499dcbea94d59dd9064c4e5a997f2a5b526d31bb367c645",
+      "train_hash": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615"
+    },
+    {
+      "seed": 46,
+      "examples": 10000,
+      "updates": 1250,
+      "training_seconds": 839.2276823129996,
+      "adapter_sha256": "8f3789c3b27dc6e8a905ab7938d4322e5ebbbf709c0e3c11ea03e9f78e4d3815",
+      "train_hash": "6b4f78435e08e7b78fe8f2c88b1ba46a381b8aecdf3eeeeb080c20abcd408615"
+    }
+  ],
+  "mnli_prefix_checks": {
+    "base__bf16": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.1047821044921875
+    },
+    "base__g128-0": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.13558578491210938
+    },
+    "42__bf16": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.027284622192382812
+    },
+    "42__g128-0": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.10062408447265625
+    },
+    "43__bf16": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.1294231414794922
+    },
+    "43__g128-0": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.13629913330078125
+    },
+    "44__bf16": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.11744880676269531
+    },
+    "44__g128-0": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.06339263916015625
+    },
+    "45__bf16": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.15331077575683594
+    },
+    "45__g128-0": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.0853271484375
+    },
+    "46__bf16": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.03808021545410156
+    },
+    "46__g128-0": {
+      "standalone_prefix_agree": 300,
+      "standalone_prefix_max_abs_logit_difference": 0.10661697387695312
+    }
+  },
+  "hellaswag_checks": {
+    "batch_tests": {
+      "16": {
+        "agree": 299,
+        "n": 300,
+        "seconds": 5.558
+      },
+      "8": {
+        "agree": 299,
+        "n": 300,
+        "seconds": 4.896
+      },
+      "4": {
+        "agree": 300,
+        "n": 300,
+        "seconds": 4.994
+      }
+    },
+    "scoring_batch": 4,
+    "bypass_decisions": 300,
+    "n": 300,
+    "bypass_bit_identical_weights": true,
+    "direct_reference_agreement": 12,
+    "direct_reference_n": 12,
+    "direct_reference_max_normalized_diff": 0.0,
+    "direct_reference_max_sum_diff": 0.0,
+    "base_dev": {
+      "accuracy": 0.38,
+      "normalized_accuracy": 0.5333333333333333
+    },
+    "pilot_seconds": 37.89979520700001
+  },
+  "text_checks": {
+    "harness_revision": "d021bf846218f1bb3bdc0603864789329476d464",
+    "utils_sha256": "07d23b60b28f2a4f658dcf8440623a63fe6644854ce9b846a114dde980dc1214",
+    "matched_items": {
+      "train": 10000,
+      "dev": 1001,
+      "eval": 10042
+    },
+    "unique_split_row_ids": true,
+    "disjoint_sources": true
+  },
+  "seed42_dev_audit": {
+    "base": {
+      "accuracy": 0.3946053946053946,
+      "normalized_accuracy": 0.5324675324675324
+    },
+    "separate_factor_dtypes": [
+      "torch.float32"
+    ],
+    "separate": {
+      "accuracy": 0.6273726273726273,
+      "normalized_accuracy": 0.7852147852147852
+    },
+    "merged": {
+      "accuracy": 0.6263736263736264,
+      "normalized_accuracy": 0.7852147852147852
+    },
+    "n": 1001,
+    "merged_separate_agree": 997,
+    "max_abs_normalized_score_diff": 0.12789082527160645,
+    "seed": 42,
+    "predictions_sha256": "876fc3dc0b0df0cc35af991528049bea7900e050ea0fdefd2267b9a1cf3a032d",
+    "merged_dev_gain_pp": 25.274725274725274,
+    "merged_dev_gain_source_ci95_pp": [
+      21.826280343770417,
+      28.82896700381363
+    ]
+  },
+  "source_bundle_sha256": "e377dc233faf226bcc7ee9d4030d116eee972373b7ceeb6b65568fe626ec70d5",
+  "sha256": {
+    "results/hellaswag/predictions.npz": "917e64a1939012475a18b3e0a717fd335559b2775784b141c9866ec84f6fd369",
+    "results/mnli/predictions.npz": "473f465b017708b859507047899b0855c170b671a5e99eecc37b6c4d22b4c1f6",
+    "results/prediction.zip": "ce5d69e6ea2d8b0cbd59a62923718f29582bc9e2cc07d63f82b6a2b6626f6895",
+    "results/hellaswag/seed42_dev.csv": "876fc3dc0b0df0cc35af991528049bea7900e050ea0fdefd2267b9a1cf3a032d",
+    "colab/reference/original_mnli.csv": "1e3a52b2f7f7b564234a5b2d6eca4aef50936b06727302bc78f8eba118346716"
+  }
+}

@@ -24,23 +24,30 @@ With round-to-nearest (RTN), we used one scale per group of 128 weights or one p
 
 ## Results
 
-Validation accuracy (%). Tuned rows average five adapters. Rotated rows also average six rotation draws per adapter.
+Validation accuracy (%), mean ± sample SD across five adapters. For rotated rows we averaged the six draws within each adapter before computing the SD.
 
 | Model setting | MNLI raw | MNLI adjusted | HellaSwag length-normalized |
 | --- | ---: | ---: | ---: |
 | Untuned base, BF16 | 33.27 | 52.77 | 53.81 |
-| Tuned, BF16 | 83.45 | 83.73 | 76.02 |
-| RTN, group 128 | 69.33 | 80.44 | 69.07 |
-| RTN, group 128, rotated | 76.91 | 80.99 | 69.32 |
-| RTN, per channel | 67.15 | 71.43 | 63.10 |
-| RTN, per channel, rotated | 63.61 | 75.09 | 60.54 |
-| GPTQ, group 128 | 77.57 | 81.22 | 72.33 |
+| Tuned, BF16 | 83.45 ± 0.45 | 83.73 ± 0.23 | 76.02 ± 0.91 |
+| RTN, group 128 | 69.33 ± 6.09 | 80.44 ± 0.72 | 69.07 ± 1.47 |
+| RTN, group 128, rotated | 76.91 ± 2.27 | 80.99 ± 0.66 | 69.32 ± 0.98 |
+| RTN, per channel | 67.15 ± 7.54 | 71.43 ± 1.96 | 63.10 ± 1.03 |
+| RTN, per channel, rotated | 63.61 ± 6.16 | 75.09 ± 1.47 | 60.54 ± 1.51 |
+| GPTQ, group 128 | 77.57 ± 2.41 | 81.22 ± 1.00 | 72.33 ± 1.11 |
 
-With group-128 RTN, rotation raised raw MNLI accuracy by 7.58 percentage points and HellaSwag accuracy by 0.24 points. With per-channel RTN, raw MNLI and HellaSwag accuracy fell, while adjusted MNLI accuracy rose.
+With group-128 RTN, rotation raised raw MNLI accuracy by 7.58 percentage points and adjusted accuracy by 0.56. On HellaSwag the mean change was +0.24 points under the primary per-character score, +0.75 per token and −0.23 with summed scores. The group-128 rotation benefit depends on how endings are scored.
+
+![Accuracy change from rotation across six draws, for HellaSwag and both MNLI metrics](results/figures/cross_task_rotation.png)
+
+On HellaSwag, the tuned model’s advantage over the base was 22.20 points in BF16, 20.24 with unrotated group-128 RTN and 21.66 with GPTQ under the primary rule. All three scoring rules showed a drop in tuned accuracy after rounding.
 
 ## Repository structure
 
 - `results/mnli/` and `results/hellaswag/` — start with each task’s `accuracy.csv`. The per-example scores are in `predictions.npz`, and the rotation effects are in `rotation_effects.csv`.
-- `colab/` — open `reproduce_results.ipynb` in Colab on a CPU runtime. Run all cells and upload the accompanying `mnli-hellaswag-colab-review.zip` when prompted to rebuild the tables and figures.
-- `src/run.py` and `src/hellaswag/run.py` — the original MNLI and HellaSwag training and evaluation scripts, respectively. Shared weight-rounding code is in `src/quant.py`.
-- `results/` — the original MNLI predictions and tables, including separate and retrained adapters, plus the weight-analysis figures. The root scripts `score_predictions.py`, `aggregate.py`, and `check_dev_size.py` rebuild the original MNLI tables.
+- `colab/` — open `reproduce_results.ipynb` on a CPU runtime, run all cells, and upload the repository ZIP from GitHub’s **Code → Download ZIP** menu. Alternatively, run `python colab/build_inputs.py` in a checkout and upload the smaller ZIP from `rebuilt/`. The analysis code is in `colab/analysis/`.
+- `src/` — `run.py` trains the original MNLI adapters. `hellaswag/run.py` trains and evaluates HellaSwag. Run `python src/mnli_fixed_width.py` on a GPU to replay the controls and score the 54 additional MNLI settings with the original five adapters. GPU and CPU dependencies are in `requirements.txt` and `requirements-analysis.txt`.
+- `results/rotation_table.csv` — the original MNLI study used three draws and 1,024-wide per-channel rotation blocks. The main table above and `results/mnli/rotation_effects.csv` use six draws and width 128 at both scales. The five `g128-8bit-off` matched arrays in the MNLI score file are the unrotated eight-bit controls.
+- `results/figures/` contains the rotation, answer-flip and decision-margin figures. `results/hellaswag/scoring_sensitivity.md` gives the alternative scoring rules and uncertainty estimates. Original MNLI tables and weight-analysis figures are at the top of `results/`.
+
+**Data.** The scripts pin revisions of `nyu-mll/multi_nli`, `Rowan/hellaswag` and `allenai/c4`. The prediction archives contain example and group IDs, labels, scores and, for HellaSwag, candidate lengths. The C4 calibration file contains tokenized windows. Refer to each upstream dataset card for its terms.

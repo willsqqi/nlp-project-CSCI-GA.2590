@@ -1,0 +1,20 @@
+{
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "choices": [
+    362,
+    425,
+    356
+  ],
+  "pad": 151643,
+  "splits": {
+    "dev": "f17d30fef78ba4be06640d5731b9d09b72ecb3a32dc2e7e1144a9fec29ec15e8",
+    "matched": "8b37f63e60c6a47e0390b43902fcfd087f2cbaac83afb9126e89abcd9cbda0d5"
+  },
+  "adapters": {
+    "42": "07ce4188b3c12a27c092702ff2426184b3ea64dabc39cbeb18ffd0ae47b24d34",
+    "43": "d514832737521bd3d1955615c9aa1982b2382d6d8df9c4deb865d374a6c29799",
+    "44": "eb4e2974e7f10125ad97a3f5bc08ef274a97e39e37fcaee97ca8c0c75d40bba3",
+    "45": "35de85e9541a617b9d3207b77769911fcc3832353e94c757a837e6fe8720492d",
+    "46": "ba001cbbaee21dbd67b3c7de5eac76872aacf6710594dff56b2f1ef609492830"
+  }
+}

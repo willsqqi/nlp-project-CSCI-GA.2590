@@ -86,3 +86,21 @@ def apply_rtn(layers, source_weights, quantizer, granularity, bits, rotation_see
             weight = _hadamard_blocks(weight, block_size) / block_size
             weight = (weight.reshape(-1, sign_count) * signs).reshape_as(weight)
         layer.weight.copy_(weight.to(layer.weight.dtype))
+
+
+@torch.no_grad()
+def install_fixed_width_rtn(layers, originals, scale, draw, rounded=True):
+    """Apply the study’s signed 128-wide transform at either rounding scale."""
+    rng=None if draw is None else torch.Generator(device="cpu").manual_seed(draw)
+    for name,layer in sorted(layers.items()):
+        device=layer.weight.device
+        w=originals[name].to(device=device,dtype=torch.float64)
+        width=w.shape[1]
+        if rng is not None:
+            signs=(2*torch.randint(2,(128,),generator=rng)-1).to(device,torch.float64)
+            w=_hadamard_blocks((w.reshape(-1,128)*signs).reshape_as(w),128)
+        if rounded:
+            w=_affine_rtn(w,4,128 if scale=="g128" else width)
+        if rng is not None:
+            w=(_hadamard_blocks(w,128).reshape(-1,128)*signs/128).reshape_as(w)
+        layer.weight.copy_(w.to(layer.weight.dtype))
