@@ -37,7 +37,10 @@
   "results/mnli/predictions.npz": "473f465b017708b859507047899b0855c170b671a5e99eecc37b6c4d22b4c1f6",
   "results/mnli/rotation_effects.csv": "49f07610c7b91ddce3607f174e1674e7f32a0bf886a6883cfbbe37bad7f59443",
   "results/prediction.zip": "ce5d69e6ea2d8b0cbd59a62923718f29582bc9e2cc07d63f82b6a2b6626f6895",
+  "results/rotated_gptq/correct_counts.csv": "3542bfc85ee7dc7fa1785544079202759ef46b0013674a635946cc517c13ece5",
   "results/rotation_table.csv": "dfd7fc2b491b245002c444cc18acf9f96b359983f4a6f3475f499b1c31f5bc1e",
   "results/runs.csv": "98fe555d3070acc3800f3acca339db10aa20a86899302b21a01686a82ac069a3",
+  "results/wanli_gptq/offsets.json": "abeeb6e899c70654bd6c752bf77896913a90746cf6d5cd4c67e08c359b2dd1dd",
+  "results/wanli_gptq/predictions.npz": "8f2ef96a469550ebfe13e6ad2d5ef1f1db735ae6227e2d39996b710fa3bb37b2",
   "score_predictions.py": "5a6c538b1d44a1f94cc3f6d848b360efeb6c026528e4d4844877ee5c4bdb49bb"
 }

@@ -1,0 +1,44 @@
+{
+  "dataset": "alisawuffles/WANLI",
+  "revision": "61c95318fd71c55b6ba355d76253254615f387ec",
+  "source_sha256": "4276e0af7fcdf657d1ab7beb54eaf025fda592a76c9ee86b63b7871953fc74fd",
+  "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "source_rows": 5000,
+  "overlaps": [
+    [
+      348449,
+      "training"
+    ],
+    [
+      348856,
+      "development"
+    ],
+    [
+      7348,
+      "training"
+    ],
+    [
+      285531,
+      "training"
+    ],
+    [
+      354699,
+      "training"
+    ]
+  ],
+  "excluded_by_length": [],
+  "rows": 4995,
+  "truncated": 0,
+  "unique_premises": 4994,
+  "label_counts": {
+    "entailment": 1855,
+    "neutral": 2395,
+    "contradiction": 745
+  },
+  "file_sha256": {
+    "wanli.jsonl": "7314fc411c4399930d190aef7c87c93d7b96724304c1f48f9d2d04947f101fd2",
+    "dev.jsonl": "f17d30fef78ba4be06640d5731b9d09b72ecb3a32dc2e7e1144a9fec29ec15e8",
+    "controls.npz": "0ac9fe0dbcc71e04b99789c8d5190278f85c5420a14d6c0d2c8856e9d6d804a5",
+    "offsets.json": "ed68ecb30630be883fed476efdc69ba0312238cfd9ac28954b0af0f44ddb5ca4"
+  }
+}

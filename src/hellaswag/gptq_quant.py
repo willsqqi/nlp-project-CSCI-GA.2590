@@ -8,7 +8,6 @@ import time
 from pathlib import Path
 
 import torch
-from datasets import load_dataset
 from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file, save_file
 
@@ -52,6 +51,7 @@ def load_calibration(tokenizer, cache_dir=None):
                 and tokens.shape == (128, 2048) and token_digest(tokens) == manifest.get("tokens_sha256")):
             return tokens, manifest
         raise ValueError("Cached C4 windows differ from their pinned manifest")
+    from datasets import load_dataset
     path = hf_hub_download(repo_id="allenai/c4", repo_type="dataset", filename=C4_SHARD, revision=C4_REVISION)
     # Arrow memory-maps just the first shard for random row access.
     shard = load_dataset("json", data_files={"train": path}, split="train", cache_dir=str(cache / "arrow"))
@@ -141,8 +141,39 @@ INPUT_GROUPS = (
 )
 
 
+def rotation_signs(model, draw):
+    """Match the RTN signs, including their sorted projection-name traversal."""
+    from mnli_pilot import projection_modules
+    generator = torch.Generator(device="cpu").manual_seed(draw)
+    return {name: 2 * torch.randint(2, (128,), generator=generator) - 1
+            for name in sorted(projection_modules(model))}
+
+
+def rotate_blocks(values, signs, inverse=False):
+    """Right multiply by the signed orthogonal transform or its transpose."""
+    from quant import _hadamard_blocks
+    blocks = values.double().reshape(-1, 128)
+    signs = signs.to(values.device)
+    if not inverse:
+        blocks = blocks * signs
+    blocks = _hadamard_blocks(blocks, 128) / (128 ** 0.5)
+    if inverse:
+        blocks = blocks * signs
+    return blocks.reshape_as(values)
+
+
+def solve_rotated_weight(weight, gram, signs, bits):
+    # If activations are rows of X, XR and WR represent the same linear map.
+    # The Gram for quantizing WR therefore equals R.T @ gram @ R.
+    gram_right = rotate_blocks(gram, signs)
+    rotated_gram = rotate_blocks(gram_right.T, signs).T.contiguous()
+    upper, dead = inverse_cholesky(rotated_gram)
+    rounded = solve_weight(rotate_blocks(weight, signs), upper, dead, bits)
+    return rotate_blocks(rounded, signs, inverse=True).to(weight.dtype)
+
+
 @torch.inference_mode()
-def quantize_layers(model, calibration_tokens, bits, calibration_batch=4):
+def quantize_layers(model, calibration_tokens, bits, calibration_batch=4, draw=None):
     """Process decoder blocks in order. The input buffer is reused between blocks."""
     if model.config.model_type != "qwen3" or model.model.has_sliding_layers:
         raise ValueError("Expected the pinned Qwen3 full-attention decoder")
@@ -159,6 +190,7 @@ def quantize_layers(model, calibration_tokens, bits, calibration_batch=4):
     positions = torch.arange(hidden.shape[1], device=device)
     inputs = {"position_ids": positions.unsqueeze(0), "cache_position": positions, "use_cache": False,
               "attention_mask": None, "position_embeddings": model.model.rotary_emb(hidden[:1], positions[None])}
+    signs = rotation_signs(model, draw) if draw is not None else None
     results = []
     for index, layer in enumerate(model.model.layers):
         start = time.monotonic()
@@ -183,10 +215,15 @@ def quantize_layers(model, calibration_tokens, bits, calibration_batch=4):
             # The global scalar does not affect this damped GPTQ solution; this
             # matches the reference's factor of 2 / number of calibration sequences.
             gram.mul_(2.0 / hidden.shape[0])
-            upper, dead = inverse_cholesky(gram)
+            if signs is None:
+                upper, dead = inverse_cholesky(gram)
             for name in group:
                 weight = layer.get_submodule(name).weight
-                weight.copy_(solve_weight(weight, upper, dead, bits=bits))
+                if signs is None:
+                    weight.copy_(solve_weight(weight, upper, dead, bits=bits))
+                else:
+                    key = f"model.layers.{index}.{name}"
+                    weight.copy_(solve_rotated_weight(weight, gram, signs[key], bits))
         # Every subsequent layer sees the output of the already quantized prefix.
         for batch in hidden.split(calibration_batch):
             batch.copy_(layer(batch, **inputs))
@@ -198,9 +235,9 @@ def quantize_layers(model, calibration_tokens, bits, calibration_batch=4):
     return results
 
 
-def quantize_model(model, calibration_tokens, bits=4):
+def quantize_model(model, calibration_tokens, bits=4, draw=None):
     if calibration_tokens.shape != (128, 2048) or calibration_tokens.dtype != torch.int64:
         raise ValueError("GPTQ calibration requires exactly 128 x 2048 token IDs")
-    times = quantize_layers(model, calibration_tokens, bits)
-    return {**QUANTIZATION, "bits": bits, "calibration_tokens_sha256": token_digest(calibration_tokens),
+    times = quantize_layers(model, calibration_tokens, bits, draw=draw)
+    return {**QUANTIZATION, "bits": bits, "rotation_draw": draw, "calibration_tokens_sha256": token_digest(calibration_tokens),
             "layers": times, "quantization_seconds": sum(row["seconds"] for row in times)}
